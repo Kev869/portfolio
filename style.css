@@ -183,11 +183,71 @@ article {
 .rows {
   display: flex;
   flex-wrap: wrap;
+  /* Opening one project does not stretch the one beside it */
+  align-items: flex-start;
   gap: var(--card-gap);
 }
 
 .project-tab {
   flex: 1 1 calc(50% - var(--card-gap));
+  padding: 0;
+}
+
+/* The whole heading bar is the click target */
+.project-tab summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--card-padding);
+  border-radius: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.project-tab summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-tab summary h3 {
+  flex: 1;
+  margin: 0;
+}
+
+/* Arrow: points down when closed, up when open */
+.project-tab summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.project-tab[open] summary::after {
+  transform: translateY(3px) rotate(-135deg);
+}
+
+/* Balances the arrow so the heading stays centered */
+.project-tab summary::before {
+  content: "";
+  flex: none;
+  width: 14px;
+}
+
+.project-tab summary:hover {
+  background-color: #1a3d73;
+}
+
+.project-tab summary:focus-visible {
+  outline: 3px solid #dac0a3;
+  outline-offset: -5px;
+}
+
+.project-tab .text-container {
+  padding: 0 var(--card-padding) var(--card-padding);
 }
 
 /* Experience section: vertical timeline, most recent first */
